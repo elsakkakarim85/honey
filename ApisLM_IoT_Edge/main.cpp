@@ -25,8 +25,9 @@
 // --- Configuration ---
 const char* WIFI_SSID     = "APIARY_MESH_NODE_1";
 const char* WIFI_PASS     = "apislm_secure_2026";
-const char* CLOUD_URL     = "https://api.apislm.com/v1/iot/ingest";
-const String DEVICE_TOKEN = "tenant-123-esp32-enterprise";
+#include "secrets.h" // local file, not in git: copy secrets.example.h to secrets.h
+const char* CLOUD_URL = SECRET_CLOUD_URL;
+const String DEVICE_TOKEN = SECRET_DEVICE_TOKEN;
 const String DEVICE_ID    = "Hive_001_Alpha";
 
 const int SLEEP_MINUTES   = 15; // Wake up every 15 mins to save battery
