@@ -1,2 +1,16 @@
-.apiary_private_key.pem  
+.apiary_private_key.pem
 .env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.log
+*.pem
+*.key
+.DS_Store
+.vercel
