@@ -1,4 +1,5 @@
 import asyncio
+import os
 import aiosmtplib
 from sqlalchemy import create_engine, Column, Integer, String, Text, DateTime
 from sqlalchemy.orm import declarative_base, sessionmaker
@@ -33,8 +34,8 @@ async def send_email_async(to_email: str, content: str):
     # Note: Requires actual credentials in environment variables for production
     smtp_server = "smtp.gmail.com"
     smtp_port = 587
-    smtp_user = "your_email@gmail.com"
-    smtp_password = "your_app_password"
+    smtp_user = os.environ.get("SMTP_EMAIL", "")
+    smtp_password = os.environ.get("SMTP_APP_PASSWORD", "")
     
     message = EmailMessage()
     message["From"] = smtp_user

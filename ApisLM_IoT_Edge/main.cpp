@@ -23,11 +23,13 @@
 #include <mbedtls/md.h>       // For hardware cryptography
 
 // --- Configuration ---
-const char* WIFI_SSID     = "APIARY_MESH_NODE_1";
-const char* WIFI_PASS     = "apislm_secure_2026";
-const char* CLOUD_URL     = "https://api.apislm.com/v1/iot/ingest";
-const String DEVICE_TOKEN = "tenant-123-esp32-enterprise";
-const String DEVICE_ID    = "Hive_001_Alpha";
+#include "secrets.h" // local file, not in git: copy secrets.example.h to secrets.h
+const char* WIFI_SSID = SECRET_WIFI_SSID;
+const char* WIFI_PASS = SECRET_WIFI_PASS;
+
+const char* CLOUD_URL = SECRET_CLOUD_URL;
+const String DEVICE_TOKEN = SECRET_DEVICE_TOKEN;
+const String DEVICE_ID = SECRET_DEVICE_ID;
 
 const int SLEEP_MINUTES   = 15; // Wake up every 15 mins to save battery
 
